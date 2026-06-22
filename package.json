@@ -1,0 +1,24 @@
+{
+  "name": "nada-kafka-microservices",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start:gateway": "node gateway/index.js",
+    "start:user": "node services/user-service/index.js",
+    "start:product": "node services/product-service/index.js",
+    "start:order": "node services/order-service/index.js",
+    "dev": "concurrently \"npm run start:user\" \"npm run start:product\" \"npm run start:order\" \"npm run start:gateway\""
+  },
+  "dependencies": {
+    "@apollo/server": "^4.10.4",
+    "@grpc/grpc-js": "^1.10.8",
+    "@grpc/proto-loader": "^0.7.13",
+    "better-sqlite3": "^11.0.0",
+    "concurrently": "^8.2.2",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "graphql": "^16.8.1",
+    "kafkajs": "^2.2.4",
+    "uuid": "^9.0.1"
+  }
+}

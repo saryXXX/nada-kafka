@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package user;
+
+service UserService {
+  rpc GetUser (GetUserRequest) returns (User);
+  rpc CreateUser (CreateUserRequest) returns (User);
+  rpc ListUsers (Empty) returns (ListUsersResponse);
+}
+
+message Empty {}
+
+message User {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  double balance = 4;
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message CreateUserRequest {
+  string name = 2;
+  string email = 3;
+  double balance = 4;
+}
+
+message ListUsersResponse {
+  repeated User users = 1;
+}
